@@ -12,6 +12,10 @@
   <img alt="stack" src="https://img.shields.io/badge/Python%20%2B%20MapLibre-9AA3AD?style=flat-square&labelColor=0E1116">
   <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/dashdist?style=flat-square&color=9AA3AD&labelColor=0E1116">
 </p>
+<p align="center">
+  <img src="assets/screenshot.png" alt="Screenshot of DashDist" width="900">
+</p>
+
 
 ## What it shows
 
