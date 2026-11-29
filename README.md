@@ -52,5 +52,3 @@ The page is a single encrypted HTML file with no API keys and no server.
 ## Licence
 
 MIT. See `LICENSE`.
-
-
