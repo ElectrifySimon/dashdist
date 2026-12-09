@@ -4,7 +4,7 @@
 
 <h1 align="center">DashDist</h1>
 
-<p align="center">Distribution grids in 113 countries: the access gap, consumption, network length, mapped.</p>
+<p align="center">Distribution grids in 113 countries: access, consumption, network length, mapped.</p>
 
 <p align="center">
   <a href="https://electrifysimon.github.io/dashdist/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
@@ -16,15 +16,17 @@
   <img src="assets/screenshot.png" alt="DashDist map with country indicators" width="900">
 </p>
 
-## What you can do here
+## What the page covers
 
-- Map the access gap by country, then open a country panel: access rate, the urban and rural split, consumption, losses and network length in one place.
-- Switch to the network view for predicted distribution lines and the density leaders, on the 2D map, in 3D, or on the globe.
-- Read access against population density, to see where grid extension meets sparse demand.
-- Check data coverage before trusting a country figure.
-- Export the country table as CSV.
+Usable data on household access, electricity consumption, network losses and network length exists for 113 countries, and DashDist maps the distribution grid where those statistics describe it. The unit of observation is the country, and read against population density, every layer separates a grid that stops at the city edge from one that follows settlement. Country panels carry the access rate, the urban and rural split, consumption per capita, losses and network length, so one profile answers a question that a table of indicators answers slowly.
+
+## Three ways to read the same data
+
+Comparison across borders is the work of the 2D map, while a 3D view lifts consumption and losses above the terrain and a globe shows the shape of the access gap at world scale. Predicted distribution lines and the ranking of countries by network density sit in the network view. Charts carry the access ranking and the relation between access and density, and the country table exports as CSV for readers who want the figures behind the map.
 
 ## Data
+
+Three public sources carry the page. World Development Indicators supply access, consumption and losses, ESMAP gridfinder supplies the predicted network, and Natural Earth supplies boundaries.
 
 | Source | Used for |
 |---|---|
@@ -32,13 +34,11 @@
 | ESMAP gridfinder | Predicted network |
 | Natural Earth | Boundaries |
 
-Everything is baked at build time. The page makes no data request at runtime, and `data/MANIFEST.md` records every file with its hash.
+Nothing is requested at runtime, because the figures are written into the page at build time and `data/MANIFEST.md` records every file with its hash, so a release can be checked against the sources it came from.
 
-## Run it
+## Running it locally
 
-Live page, passphrase protected: https://electrifysimon.github.io/dashdist/
-
-Plain local build, no gate:
+The live page is passphrase protected at https://electrifysimon.github.io/dashdist/, and a local build serves the same page without the gate.
 
 ```bash
 python3 build.py
@@ -46,14 +46,11 @@ python3 -m http.server 8098 --bind 127.0.0.1
 # open http://127.0.0.1:8098/dist/
 ```
 
-`bash publish.sh` rebuilds, inlines and encrypts `gated/index.html` for the live page.
+`bash publish.sh` rebuilds the page, inlines the data and encrypts `gated/index.html` for publication.
 
 ## Limits
 
-- A snapshot per source release, not a live feed.
-- 113 countries have usable data. A missing country is a gap in the sources, not a zero.
-- The network is modelled from gridfinder, not surveyed infrastructure.
-- The published page is passphrase protected, so a crawler and a link preview see the gate.
+Coverage follows the sources, so a country without usable data is left off the map, and absence marks missing data. Network lines come from gridfinder, a model of where lines are likely to run, so installed infrastructure is not recorded, and each release is a snapshot of the source vintage that makes the page a baseline for comparison. A crawler or a link preview meets the passphrase gate before it meets the map.
 
 ## Licence
 
