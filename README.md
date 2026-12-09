@@ -4,7 +4,7 @@
 
 <h1 align="center">DashDist</h1>
 
-<p align="center">Distribution grids in 113 countries: access, consumption, network length, mapped.</p>
+<p align="center">How far the distribution grid reaches, and what it delivers, in 113 countries.</p>
 
 <p align="center">
   <a href="https://electrifysimon.github.io/dashdist/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
@@ -15,6 +15,8 @@
 <p align="center">
   <img src="assets/screenshot.png" alt="DashDist map with country indicators" width="900">
 </p>
+
+DashDist puts the distribution grid on the same map as the national statistics that describe it. For 113 countries it reports what share of households have power, how much electricity each person consumes, what the network loses in transit, and how much line exists per person and per square kilometre, with the modelled network drawn underneath. Comparison is the purpose: countries with similar access rates carry grids of very different reach, and the density measures are what separate them.
 
 ## TL;DR
 
@@ -29,13 +31,9 @@
 | Machine-readable | `data/dashboard.json`, field list in `llms.txt`, release hashes in `data/MANIFEST.md` |
 | Build | `python3 build.py`, then serve the repository |
 
-## What the page covers
-
-Usable data on household access, electricity consumption, network losses and network length exists for 113 countries, and DashDist maps the distribution grid where those statistics describe it. The unit of observation is the country, and read against population density, every layer separates a grid that stops at the city edge from one that follows settlement. Country panels carry the access rate, the urban and rural split, consumption per capita, losses and network length, so one profile answers a question that a table of indicators answers slowly.
-
 ## Three ways to read the same data
 
-Comparison across borders is the work of the 2D map, while a 3D view lifts consumption and losses above the terrain and a globe shows the shape of the access gap at world scale. Predicted distribution lines and the ranking of countries by network density sit in the network view. Charts carry the access ranking and the relation between access and density, and the country table exports as CSV for readers who want the figures behind the map.
+Comparison across borders is the work of the 2D map, while a 3D view lifts consumption and losses above the terrain and a globe shows the shape of the access gap at world scale. Predicted distribution lines and the ranking of countries by network density sit in the network view. Country panels carry the access rate, the urban and rural split, consumption per capita, losses and network length, so one profile answers a question that a table of indicators answers slowly. Charts carry the access ranking and the relation between access and density, and the country table exports as CSV for readers who want the figures behind the map.
 
 ## Data
 
