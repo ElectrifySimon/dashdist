@@ -18,7 +18,7 @@
 
 DashDist puts the distribution grid on the same map as the national statistics that describe it. For 113 countries it reports what share of households have power, how much electricity each person consumes, what the network loses in transit, and how much line exists per person and per square kilometre, with the modelled network drawn underneath. Comparison is the purpose: countries with similar access rates carry grids of very different reach, and the density measures are what separate them.
 
-## TL;DR
+## 1. Summary
 
 | Field | Value |
 |---|---|
@@ -31,11 +31,11 @@ DashDist puts the distribution grid on the same map as the national statistics t
 | Machine-readable | `data/dashboard.json`, field list in `llms.txt`, release hashes in `data/MANIFEST.md` |
 | Build | `python3 build.py`, then serve the repository |
 
-## Three ways to read the same data
+## 2. Interface
 
 Comparison across borders is the work of the 2D map, while a 3D view lifts consumption and losses above the terrain and a globe shows the shape of the access gap at world scale. Predicted distribution lines and the ranking of countries by network density sit in the network view. Country panels carry the access rate, the urban and rural split, consumption per capita, losses and network length, so one profile answers a question that a table of indicators answers slowly. Charts carry the access ranking and the relation between access and density, and the country table exports as CSV for readers who want the figures behind the map.
 
-## Data
+## 3. Data sources
 
 Three public sources carry the page. World Development Indicators supply access, consumption and losses, ESMAP gridfinder supplies the predicted network, and Natural Earth supplies boundaries.
 
@@ -47,7 +47,7 @@ Three public sources carry the page. World Development Indicators supply access,
 
 Nothing is requested at runtime, because the figures are written into the page at build time and `data/MANIFEST.md` records every file with its hash, so a release can be checked against the sources it came from.
 
-## Running it locally
+## 4. Local build
 
 The live page is at https://electrifysimon.github.io/dashdist/, and a local build serves the same page from the repository.
 
@@ -59,10 +59,10 @@ python3 -m http.server 8098 --bind 127.0.0.1
 
 `bash publish.sh` rebuilds the page and inlines the data for publication.
 
-## Limits
+## 5. Constraints
 
 Coverage follows the sources, so a country without usable data is left off the map, and absence marks missing data. Network lines come from gridfinder, a model of where lines are likely to run, so installed infrastructure is not recorded, and each release is a snapshot of the source vintage that makes the page a baseline for comparison.
 
-## Licence
+## 6. Licence
 
 The code in this repository is MIT licensed; see LICENSE. Third-party data republished here remains subject to the terms of its original publisher, and those terms, not the MIT licence, govern its reuse.
