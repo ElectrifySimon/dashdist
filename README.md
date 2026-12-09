@@ -13,16 +13,16 @@
   <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/dashdist?style=flat-square&color=9AA3AD&labelColor=0E1116">
 </p>
 <p align="center">
-  <img src="assets/screenshot.png" alt="Screenshot of DashDist" width="900">
+  <img src="assets/screenshot.png" alt="DashDist map with country indicators" width="900">
 </p>
 
+## What you can do here
 
-## What it shows
-
-- Access gap, consumption and losses, and network length, by country.
-- The predicted distribution grid on a 2D map, a 3D view and a globe.
-- Country profiles and a comparable country set.
-- Every figure traceable to a public source.
+- Map the access gap by country, then open a country panel: access rate, the urban and rural split, consumption, losses and network length in one place.
+- Switch to the network view for predicted distribution lines and the density leaders, on the 2D map, in 3D, or on the globe.
+- Read access against population density, to see where grid extension meets sparse demand.
+- Check data coverage before trusting a country figure.
+- Export the country table as CSV.
 
 ## Data
 
@@ -32,23 +32,29 @@
 | ESMAP gridfinder | Predicted network |
 | Natural Earth | Boundaries |
 
-Nothing is fetched at runtime. `data/MANIFEST.md` lists every file and its hash.
+Everything is baked at build time. The page makes no data request at runtime, and `data/MANIFEST.md` records every file with its hash.
 
-## Build
+## Run it
+
+Live page, passphrase protected: https://electrifysimon.github.io/dashdist/
+
+Plain local build, no gate:
 
 ```bash
-python3 build.py     # merge src/data.json with data/network.json
-bash publish.sh      # inline, encrypt, stage gated/
+python3 build.py
+python3 -m http.server 8098 --bind 127.0.0.1
+# open http://127.0.0.1:8098/dist/
 ```
 
-The page is a single encrypted HTML file with no API keys and no server.
+`bash publish.sh` rebuilds, inlines and encrypts `gated/index.html` for the live page.
 
 ## Limits
 
-- A static snapshot, not a live feed.
-- Country coverage follows the sources, 113 countries with usable data.
-- The published site is passphrase gated.
+- A snapshot per source release, not a live feed.
+- 113 countries have usable data. A missing country is a gap in the sources, not a zero.
+- The network is modelled from gridfinder, not surveyed infrastructure.
+- The published page is passphrase protected, so a crawler and a link preview see the gate.
 
 ## Licence
 
-MIT. See `LICENSE`.
+The code in this repository is MIT licensed; see LICENSE. Third-party data republished here remains subject to the terms of its original publisher, and those terms, not the MIT licence, govern its reuse.
