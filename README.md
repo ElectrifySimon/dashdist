@@ -16,6 +16,19 @@
   <img src="assets/screenshot.png" alt="DashDist map with country indicators" width="900">
 </p>
 
+## TL;DR
+
+| Field | Value |
+|---|---|
+| What it is | Static single-page dashboard of distribution-grid indicators, one row per country |
+| Coverage | 113 countries above 5 million population |
+| Indicators | Access rate, urban and rural split, consumption per capita, losses, network length, network density |
+| Views | Access gap, consumption and losses, predicted network, data coverage; map in 2D, 3D and globe |
+| Output | One HTML page built offline from `data/dashboard.json` and local map tiles; no server, no API, no third-party request at runtime |
+| Live page | https://electrifysimon.github.io/dashdist/ |
+| Machine-readable | `data/dashboard.json`, field list in `llms.txt`, release hashes in `data/MANIFEST.md` |
+| Build | `python3 build.py`, then serve the repository |
+
 ## What the page covers
 
 Usable data on household access, electricity consumption, network losses and network length exists for 113 countries, and DashDist maps the distribution grid where those statistics describe it. The unit of observation is the country, and read against population density, every layer separates a grid that stops at the city edge from one that follows settlement. Country panels carry the access rate, the urban and rural split, consumption per capita, losses and network length, so one profile answers a question that a table of indicators answers slowly.
@@ -38,7 +51,7 @@ Nothing is requested at runtime, because the figures are written into the page a
 
 ## Running it locally
 
-The live page is passphrase protected at https://electrifysimon.github.io/dashdist/, and a local build serves the same page without the gate.
+The live page is at https://electrifysimon.github.io/dashdist/, and a local build serves the same page from the repository.
 
 ```bash
 python3 build.py
@@ -46,11 +59,11 @@ python3 -m http.server 8098 --bind 127.0.0.1
 # open http://127.0.0.1:8098/dist/
 ```
 
-`bash publish.sh` rebuilds the page, inlines the data and encrypts `gated/index.html` for publication.
+`bash publish.sh` rebuilds the page and inlines the data for publication.
 
 ## Limits
 
-Coverage follows the sources, so a country without usable data is left off the map, and absence marks missing data. Network lines come from gridfinder, a model of where lines are likely to run, so installed infrastructure is not recorded, and each release is a snapshot of the source vintage that makes the page a baseline for comparison. A crawler or a link preview meets the passphrase gate before it meets the map.
+Coverage follows the sources, so a country without usable data is left off the map, and absence marks missing data. Network lines come from gridfinder, a model of where lines are likely to run, so installed infrastructure is not recorded, and each release is a snapshot of the source vintage that makes the page a baseline for comparison.
 
 ## Licence
 
